@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Your Surprise</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+
+height:100vh;
+overflow:hidden;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+background:
+linear-gradient(
+135deg,
+#081018,
+#132d1d,
+#1e472a,
+#09150a
+);
+
+}
+
+/* Aurora */
+
+body::before{
+
+content:"";
+
+position:absolute;
+
+width:250%;
+height:250%;
+
+background:
+radial-gradient(
+circle,
+rgba(0,255,120,.12),
+transparent 60%
+);
+
+animation:
+aurora 18s linear infinite;
+
+}
+
+@keyframes aurora{
+
+100%{
+
+transform:
+rotate(360deg);
+
+}
+
+}
+
+/* Card */
+
+.card{
+
+position:relative;
+
+width:90%;
+max-width:500px;
+
+padding:40px;
+
+border-radius:35px;
+
+background:
+rgba(255,255,255,.08);
+
+backdrop-filter:blur(25px);
+
+border:
+1px solid rgba(255,255,255,.15);
+
+box-shadow:
+0 0 60px rgba(0,255,100,.2);
+
+text-align:center;
+
+z-index:100;
+
+animation:
+floatCard 5s infinite ease-in-out;
+
+}
+
+@keyframes floatCard{
+
+50%{
+
+transform:
+translateY(-10px);
+
+}
+
+}
+
+h1{
+
+font-size:40px;
+
+margin-bottom:25px;
+
+background:
+linear-gradient(
+90deg,
+#9fffba,
+white
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+}
+
+#message{
+
+color:white;
+
+font-size:22px;
+
+line-height:1.8;
+
+min-height:180px;
+
+white-space:pre-line;
+
+}
+
+/* Hearts */
+
+.heart{
+
+position:absolute;
+
+font-size:30px;
+
+animation:
+fall linear infinite;
+
+pointer-events:none;
+
+}
+
+@keyframes fall{
+
+0%{
+
+transform:
+translateY(-100px);
+
+opacity:0;
+
+}
+
+20%{
+
+opacity:1;
+
+}
+
+100%{
+
+transform:
+translateY(120vh)
+rotate(360deg);
+
+opacity:0;
+
+}
+
+}
+
+/* Fireworks */
+
+.firework{
+
+position:absolute;
+
+width:6px;
+height:6px;
+
+border-radius:50%;
+
+background:white;
+
+animation:
+explode 1.5s linear forwards;
+
+}
+
+@keyframes explode{
+
+0%{
+
+transform:scale(1);
+
+opacity:1;
+
+}
+
+100%{
+
+transform:
+translate(
+var(--x),
+var(--y)
+)
+
+scale(0);
+
+opacity:0;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<!-- EDIT TITLE -->
+
+<h1>
+
+💚 Your Special Message 💚
+
+</h1>
+
+<!-- EDIT MESSAGE BELOW -->
+
+<div id="message"></div>
+
+</div>
+
+
+<!-- Nature Music -->
+
+<audio
+id="music"
+loop>
+
+<source
+src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_4e1b4f2f73.mp3?filename=forest-with-small-river-birds-and-nature-field-recording-6735.mp3">
+
+</audio>
+
+
+<!-- Typing Sound -->
+
+<audio id="typing">
+
+<source
+src="https://assets.mixkit.co/active_storage/sfx/2570/2570-preview.mp3">
+
+</audio>
+
+
+<script>
+
+/*
+
+EDIT YOUR MESSAGE HERE
+
+*/
+
+const text=`
+
+Jo bhi likhna hai,
+
+yahan likh do.
+
+Ye message typewriter
+effect ke saath
+automatically dikhega.
+
+✨🌿💚
+
+`;
+
+
+/* TYPEWRITER */
+
+let i=0;
+
+function typeWriter(){
+
+if(i<text.length){
+
+document
+.getElementById("message")
+.innerHTML+=text.charAt(i);
+
+document
+.getElementById("typing")
+.currentTime=0;
+
+document
+.getElementById("typing")
+.play();
+
+i++;
+
+setTimeout(typeWriter,60);
+
+}
+
+}
+
+typeWriter();
+
+
+/* MUSIC */
+
+document.body.addEventListener(
+
+"click",
+
+function(){
+
+document
+.getElementById("music")
+.play();
+
+},
+
+{once:true}
+
+);
+
+
+/* HEARTS */
+
+function heart(){
+
+let h=
+document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML="💚";
+
+h.style.left=
+Math.random()*100+"vw";
+
+h.style.animationDuration=
+3+Math.random()*5+"s";
+
+document.body.appendChild(h);
+
+setTimeout(()=>{
+
+h.remove();
+
+},8000);
+
+}
+
+setInterval(heart,250);
+
+
+/* FIREWORKS */
+
+function firework(x,y){
+
+for(let i=0;i<35;i++){
+
+let f=
+document.createElement("div");
+
+f.className="firework";
+
+f.style.left=x+"px";
+
+f.style.top=y+"px";
+
+f.style.setProperty(
+
+"--x",
+
+(Math.random()-0.5)*300+"px"
+
+);
+
+f.style.setProperty(
+
+"--y",
+
+(Math.random()-0.5)*300+"px"
+
+);
+
+document.body.appendChild(f);
+
+setTimeout(()=>{
+
+f.remove();
+
+},1500);
+
+}
+
+}
+
+
+setTimeout(()=>{
+
+firework(
+
+window.innerWidth/2,
+
+window.innerHeight/2
+
+);
+
+},500);
+
+
+setTimeout(()=>{
+
+firework(
+
+window.innerWidth*0.25,
+
+window.innerHeight*0.4
+
+);
+
+},1200);
+
+
+setTimeout(()=>{
+
+firework(
+
+window.innerWidth*0.75,
+
+window.innerHeight*0.4
+
+);
+
+},1800);
+
+</script>
+
+</body>
+</html>
